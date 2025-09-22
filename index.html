@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Styling Techniques Demo</title>
+  <!-- External stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Internal stylesheet */
+    header { padding: 1rem; text-align: center; background: linear-gradient(90deg,#4c79ff,#8bd3ff); color: white; }
+    .card { padding: 1rem; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Styling Techniques Demo</h1>
+    <p>Inline, Internal, External, CSS Variables, Flexbox and Grid examples</p>
+  </header>
+
+  <main style="max-width:900px;margin:1.5rem auto;padding:0 1rem;">
+    <section class="card" id="inline-example">
+      <h2>Inline styling</h2>
+      <p style="color:crimson;font-weight:600;">This paragraph uses <strong>inline</strong> styles.</p>
+    </section>
+
+    <section class="card" id="internal-example">
+      <h2>Internal stylesheet</h2>
+      <p>This section is styled via the internal &lt;style&gt; block in the head.</p>
+    </section>
+
+    <section class="card" id="external-example">
+      <h2>External stylesheet</h2>
+      <p class="external">This paragraph's style comes from <code>styles.css</code>.</p>
+    </section>
+
+    <section class="card" id="variables-example">
+      <h2>CSS variables and theming</h2>
+      <div class="theme-box">Primary color variable is used here.</div>
+      <button id="toggleTheme">Toggle theme</button>
+    </section>
+
+    <section class="card" id="layout-example">
+      <h2>Flexbox and Grid</h2>
+      <div class="flex-row">
+        <div class="box">Flex 1</div>
+        <div class="box">Flex 2</div>
+        <div class="box">Flex 3</div>
+      </div>
+
+      <h3 style="margin-top:1rem;">Grid</h3>
+      <div class="grid">
+        <div class="g">A</div>
+        <div class="g">B</div>
+        <div class="g">C</div>
+        <div class="g">D</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Small JS to toggle CSS variable theme
+    const btn = document.getElementById('toggleTheme');
+    btn.addEventListener('click', ()=>{
+      const root = document.documentElement;
+      const cur = getComputedStyle(root).getPropertyValue('--primary').trim();
+      if(cur === '#4c79ff') {
+        root.style.setProperty('--primary', '#ff8a65');
+        root.style.setProperty('--accent', '#ffd180');
+      } else {
+        root.style.setProperty('--primary', '#4c79ff');
+        root.style.setProperty('--accent', '#8bd3ff');
+      }
+    });
+  </script>
+</body>
+</html>
